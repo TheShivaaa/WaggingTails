@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anies Cart</title>
+    <link rel="stylesheet" href="Aniescart.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Wagging Tails - Adoption Cart</h1>
+    </header>
+    <main>
+      <div id="cartDetails">
+        <!-- Selected animal details will be shown here -->
+      </div>
+      <button id="confirmButton">Confirm Adoption</button>
+      <div id="confirmationMessage" style="display: none"></div>
+      <!-- Hidden message container -->
+    </main>
+
+    <script>
+      // Retrieve the selected animal data from localStorage
+      const selectedAnimal = JSON.parse(localStorage.getItem("selectedAnimal"));
+
+      const cartDetails = document.getElementById("cartDetails");
+      if (selectedAnimal) {
+        cartDetails.innerHTML = `
+          <h2>You are trying to adopt:</h2>
+          <img src="${selectedAnimal.image}" alt="${selectedAnimal.name}">
+          <p>Name: ${selectedAnimal.name}</p>
+          <p>Type: ${selectedAnimal.type}</p>
+          <p>Age: ${selectedAnimal.age}</p>
+          <p>Color: ${selectedAnimal.color}</p>
+        `;
+      } else {
+        cartDetails.innerHTML = "<p>No animal selected!</p>";
+      }
+
+      // Redirect to the homepage on confirm
+      document.getElementById("confirmButton").onclick = function () {
+        // Mark the animal as adopted by storing it in localStorage
+        if (selectedAnimal) {
+          localStorage.setItem("adoptedAnimal", JSON.stringify(selectedAnimal));
+        }
+
+        // Remove selected animal data from localStorage
+        localStorage.removeItem("selectedAnimal");
+
+        // Display the congratulatory message
+        const confirmationMessage = document.getElementById(
+          "confirmationMessage"
+        );
+        confirmationMessage.innerHTML =
+          "Congrats! You saved one life by adopting an Anie. Redirecting you to the homepage. Our team will contact you soon.";
+        confirmationMessage.style.display = "flex"; // Make the message visible
+        confirmationMessage.classList.add("glowingMessage"); // Apply the glowing effect
+
+        // Redirect to homepage after 5 seconds
+        setTimeout(function () {
+          window.location.href = "index.html";
+        }, 5000);
+      };
+    </script>
+  </body>
+</html>

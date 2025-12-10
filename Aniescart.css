@@ -1,0 +1,82 @@
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+  font-family: Arial, sans-serif;
+  background-color: white; /* White background */
+  color: black; /* Black text */
+}
+
+/* Header Styling */
+header {
+  text-align: center;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+
+header h1 {
+  color: black;
+  font-size: 2em;
+}
+
+/* Main Section Styling */
+main {
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* Cart Details Section */
+#cartDetails {
+  margin-bottom: 30px;
+}
+
+#cartDetails h2 {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+#cartDetails img {
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+#cartDetails p {
+  font-size: 1.2em;
+  margin: 5px 0;
+}
+
+/* Button Styling */
+#confirmButton {
+  background: linear-gradient(
+    45deg,
+    #ffcc00,
+    #ff9900
+  ); /* Yellow and Orange gradient */
+  color: black;
+  font-size: 1.2em;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#confirmButton:hover {
+  background: linear-gradient(
+    45deg,
+    #ff9900,
+    #ffcc00
+  ); /* Reverse gradient on hover */
+  transform: scale(1.05); /* Slight scale effect on hover */
+}
+
+#confirmButton:active {
+  transform: scale(1); /* Return to normal size on click */
+}

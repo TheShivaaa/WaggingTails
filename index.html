@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title style="font-family: 'Pacifico', cursive">Wagging Tails</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Header Section -->
+    <header id="main-header">
+      <div class="container">
+        <h1>Wagging Tails</h1>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li id="saveAniesLi"><a href="#SaveAnies">SaveAnies</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+      <div class="image">
+        <img src="background.jpg" alt="Happy Dog" class="bgnd-img" />
+      </div>
+      <div class="intro">
+        <h2>Welcome to</h2>
+        <span>Wagging Tails</span>
+        <p>Your pet's second best friend!</p>
+        <h1 class="tagline">
+          In Wagging Tails, every animal has a pet name, Anie, as we call them
+          Anies. Because every pet deserves a unique name, just like their
+          personality.
+        </h1>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <!-- Services Section -->
+    <section id="services">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="services-cards-row">
+          <div class="card zoom-in">
+            <img src="image3.jpg" alt="Dog Walking" />
+            <h3>Dog Walking</h3>
+            <button
+              class="explore-btn"
+              onclick="redirectToPage('Service.html', '#dog-walking')"
+            >
+              Explore
+            </button>
+          </div>
+          <div class="card zoom-in">
+            <img src="image4.jpg" alt="Pet Sitting" />
+            <h3>Pet Sitting</h3>
+            <button
+              class="explore-btn"
+              onclick="redirectToPage('Service.html', '#pet-sitting')"
+            >
+              Explore
+            </button>
+          </div>
+          <div class="card zoom-in">
+            <img src="image1.jpg" alt="Pet Grooming" />
+            <h3>Pet Grooming</h3>
+            <button
+              class="explore-btn"
+              onclick="redirectToPage('Service.html', '#pet-grooming')"
+            >
+              Explore
+            </button>
+          </div>
+          <div class="card zoom-in">
+            <img src="image2.jpg" alt="Pet Training" />
+            <h3>Pet Training</h3>
+            <button
+              class="explore-btn"
+              onclick="redirectToPage('Service.html', '#pet-training')"
+            >
+              Explore
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <div class="container">
+        <form>
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit" class="hover-effect">Submit</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+      <div class="footer">
+        <div class="contact">
+          <h1>Get In Touch</h1>
+          <p>Phone: +91-9318**</p>
+          <p>Email: WaggingTails@gmail.com</p>
+          <p>Delhi-1100xx</p>
+        </div>
+
+        <div class="quick">
+          <h1>Quick Links</h1>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li id="saveAniesLi"><a href="#SaveAnies">Save Anies</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter">
+          <h1>Newsletter</h1>
+          <input type="email" placeholder="Enter your Email-ID" />
+          <button class="submit" type="submit">Subscribe</button>
+        </div>
+
+        <div class="follow-us">
+          <h1>Follow Us</h1>
+          <a href="https://www.facebook.com/">F</a>
+          <a href="https://x.com/">X</a>
+          <a href="https://www.instagram.com/">.</a>
+          <a href="https://www.web.whatsapp.com/">w</a>
+        </div>
+      </div>
+
+      <div class="footer1">
+        <h3>© 2024 Pet Care. All rights reserved.</h3>
+      </div>
+    </footer>
+
+    <script src="script.js">
+      document.getElementById('contactForm').addEventListener('submit', function(event) {
+        var email = document.getElementById('email');
+        if (!email.validity.valid) {
+            email.setCustomValidity('Please enter a valid email address.');
+        } else {
+            email.setCustomValidity('');
+           }
+          });
+    </script>
+  </body>
+</html>

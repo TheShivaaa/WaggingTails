@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animal Adoption Page</title>
+    <link rel="stylesheet" href="SaveAnies.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <h1>Wagging Tails</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#SaveAnies">SaveAnies</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="product-page">
+      <div class="board">
+        <h2 class="head2">
+          <marquee behavior="scroll" direction="left">
+            An Anie is waiting for you...
+          </marquee>
+        </h2>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <input
+          type="text"
+          id="searchTerm"
+          placeholder="Search by Animal Name..."
+          oninput="filterAnimals()"
+        />
+        <select id="animalTypeSelect" onchange="filterAnimals()">
+          <option value="">All Animal Types</option>
+          <option value="Dog">Dog</option>
+        </select>
+        <select id="ageSelect" onchange="filterAnimals()">
+          <option value="">All Ages</option>
+          <option value="Puppy">Puppy</option>
+          <option value="Adult">Adult</option>
+          <option value="Senior">Senior</option>
+        </select>
+        <select id="colorSelect" onchange="filterAnimals()">
+          <option value="">All Colors</option>
+          <option value="Brown">Brown</option>
+          <option value="Black">Black</option>
+          <option value="White">White</option>
+          <option value="Gray">Gray</option>
+        </select>
+      </div>
+
+      <!-- Animal List -->
+      <div class="product-list" id="animalList"></div>
+
+      <button class="view-more-button" onclick="showMoreAnimals()">
+        View More
+      </button>
+    </div>
+
+    <script>
+      // Sample data for animals
+      const animals = [
+        {
+          id: 1,
+          name: "Max",
+          type: "Dog",
+          age: "Puppy",
+          color: "White",
+          image: "whitepup1.jpeg",
+        },
+        {
+          id: 2,
+          name: "Bella",
+          type: "Dog",
+          age: "Puppy",
+          color: "White",
+          image: "whitepup2.jpeg",
+        },
+        {
+          id: 3,
+          name: "Tera",
+          type: "Dog",
+          age: "Puppy",
+          color: "White",
+          image: "whitepup3.jpg",
+        },
+        {
+          id: 4,
+          name: "Luna",
+          type: "Dog",
+          age: "Puppy",
+          color: "White",
+          image: "whitepup5.jpeg",
+        },
+        {
+          id: 5,
+          name: "Tojo",
+          type: "Dog",
+          age: "Puppy",
+          color: "White",
+          image: "whitepup6.jpg",
+        },
+        {
+          id: 6,
+          name: "Bailey",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup1.jpg",
+        },
+        {
+          id: 7,
+          name: "Ruby",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup2.jpeg",
+        },
+        {
+          id: 8,
+          name: "Charlie",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup3.jpeg",
+        },
+        {
+          id: 9,
+          name: "Milo",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup4.jpg",
+        },
+        {
+          id: 10,
+          name: "Rex",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup5.jpg",
+        },
+        {
+          id: 11,
+          name: "Oscar",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup6.jpg",
+        },
+        {
+          id: 12,
+          name: "Ginger",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup7.jpg",
+        },
+
+        {
+          id: 13,
+          name: "Jax",
+          type: "Dog",
+          age: "Puppy",
+          color: "Brown",
+          image: "brownpup9.jpeg",
+        },
+        {
+          id: 14,
+          name: "Buddy",
+          type: "Dog",
+          age: "Puppy",
+          color: "Black",
+          image: "blackpup1.jpeg",
+        },
+        {
+          id: 15,
+          name: "Coco",
+          type: "Dog",
+          age: "Puppy",
+          color: "Black",
+          image: "blackpup2.jpg",
+        },
+        {
+          id: 16,
+          name: "Harry",
+          type: "Dog",
+          age: "Puppy",
+          color: "Black",
+          image: "blackpup3.jpg",
+        },
+        {
+          id: 17,
+          name: "Champ",
+          type: "Dog",
+          age: "Puppy",
+          color: "Gray",
+          image: "dog4.jpg",
+        },
+
+        {
+          id: 18,
+          name: "Rocky",
+          type: "Dog",
+          age: "Senior",
+          color: "Brown",
+          image: "brownsenior.jpg",
+        },
+        {
+          id: 19,
+          name: "Milo",
+          type: "Dog",
+          age: "Senior",
+          color: "Brown",
+          image: "brownsenior2.jpeg",
+        },
+        {
+          id: 20,
+          name: "Duke",
+          type: "Dog",
+          age: "Senior",
+          color: "Brown",
+          image: "brownsenior3.jpeg",
+        },
+        {
+          id: 21,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Brown",
+          image: "brownsenior4.jpeg",
+        },
+        {
+          id: 22,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Brown",
+          image: "brownsenior5.jpeg",
+        },
+        {
+          id: 23,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Brown",
+          image: "brownsenior6.jpeg",
+        },
+        {
+          id: 24,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Black",
+          image: "blacksenior1.jpg",
+        },
+        {
+          id: 25,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Black",
+          image: "blacksenior2.jpeg",
+        },
+        {
+          id: 26,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Black",
+          image: "blacksenior3.jpg",
+        },
+        {
+          id: 27,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Black",
+          image: "blacksenior4.jpeg",
+        },
+        {
+          id: 28,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Black",
+          image: "blacksenior5.jpeg",
+        },
+        {
+          id: 29,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "White",
+          image: "whitesenior1.jpeg",
+        },
+        {
+          id: 30,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "White",
+          image: "whitesenior2.jpeg",
+        },
+        {
+          id: 31,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "White",
+          image: "whitesenior3.jpeg",
+        },
+        {
+          id: 32,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "White",
+          image: "whitesenior4.jpeg",
+        },
+        {
+          id: 33,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "White",
+          image: "whitesenior5.jpeg",
+        },
+        {
+          id: 34,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Gray",
+          image: "graysenior.jpeg",
+        },
+        {
+          id: 35,
+          name: "Daisy",
+          type: "Dog",
+          age: "Senior",
+          color: "Gray",
+          image: "graysenior2.jpeg",
+        },
+        {
+          id: 36,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Brown",
+          image: "brownadult1.jpeg",
+        },
+        {
+          id: 37,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Brown",
+          image: "brownadult2.jpg",
+        },
+        {
+          id: 38,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Brown",
+          image: "brownadult3.jpg",
+        },
+        {
+          id: 39,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Brown",
+          image: "brownadult4.jpeg",
+        },
+        {
+          id: 40,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Brown",
+          image: "brownadult5.jpeg",
+        },
+        {
+          id: 41,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Black",
+          image: "adultblack1.jpeg",
+        },
+        {
+          id: 42,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Black",
+          image: "adultblack2.jpeg",
+        },
+        {
+          id: 43,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Black",
+          image: "adultblack3.jpeg",
+        },
+        {
+          id: 44,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Black",
+          image: "adultblack4.jpeg",
+        },
+        {
+          id: 45,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "Black",
+          image: "adultblack5.jpeg",
+        },
+        {
+          id: 46,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "White",
+          image: "whiteadult1.jpg",
+        },
+        {
+          id: 47,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "White",
+          image: "whiteadult2.png",
+        },
+        {
+          id: 48,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "White",
+          image: "whiteadult3.jpeg",
+        },
+        {
+          id: 49,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "White",
+          image: "whiteadult4.jpeg",
+        },
+        {
+          id: 50,
+          name: "Daisy",
+          type: "Dog",
+          age: "Adult",
+          color: "White",
+          image: "whiteadult5.jpeg",
+        },
+      ];
+
+      // Function to display animals on the page
+      function displayAnimals(filteredAnimals) {
+        const animalList = document.getElementById("animalList");
+        animalList.innerHTML = ""; // Clear existing animals
+
+        filteredAnimals.forEach((animal) => {
+          const animalCard = document.createElement("div");
+          animalCard.classList.add("product-card");
+          animalCard.innerHTML = `
+            <img src="${animal.image}" alt="${animal.name}">
+            <h3>${animal.name}</h3>
+            <p>Type: ${animal.type}</p>
+            <p>Age: ${animal.age}</p>
+            <p>Color: ${animal.color}</p>
+            <button class="adopt-button" onclick='adoptAnimal(${JSON.stringify(
+              animal
+            )})'>Adopt</button>
+          `;
+          animalList.appendChild(animalCard);
+        });
+      }
+
+      // Function to filter animals
+      function filterAnimals() {
+        const searchTerm = document
+          .getElementById("searchTerm")
+          .value.toLowerCase();
+        const typeSelect = document.getElementById("animalTypeSelect").value;
+        const ageSelect = document.getElementById("ageSelect").value;
+        const colorSelect = document.getElementById("colorSelect").value;
+
+        const filteredAnimals = animals.filter((animal) => {
+          const nameMatch = animal.name.toLowerCase().includes(searchTerm);
+          const typeMatch = !typeSelect || animal.type === typeSelect;
+          const ageMatch = !ageSelect || animal.age === ageSelect;
+          const colorMatch = !colorSelect || animal.color === colorSelect;
+          return nameMatch && typeMatch && ageMatch && colorMatch;
+        });
+
+        displayAnimals(filteredAnimals);
+      }
+
+      // Function to handle animal adoption
+      function adoptAnimal(animal) {
+        // Save selected animal data in localStorage
+        localStorage.setItem("selectedAnimal", JSON.stringify(animal));
+        // Redirect to Aniescart.html
+        window.location.href = "Aniescart.html";
+      }
+
+      // Display all animals initially
+      displayAnimals(animals);
+    </script>
+  </body>
+</html>
