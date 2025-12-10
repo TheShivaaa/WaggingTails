@@ -8,8 +8,10 @@
 
 /* Container */
 .container {
-  width: 80%;
+  width: 85%;
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 15px;
 }
 
 /* Header Styles */
@@ -42,7 +44,9 @@ header h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 50px;
+  padding: 0 20px;
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 /* Navbar styles */
@@ -116,32 +120,38 @@ nav ul li a:hover {
   position: absolute;
   left: 6vw;
   top: 35vh;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 #home h2 {
   font-size: 4rem;
   margin: 0;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 #home span {
-  color: whitesmoke;
+  color: #ffffff;
   font-size: 4rem;
   font-family: "Pacifico", cursive;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 #home p {
   font-size: 1.2rem;
   margin-top: 10px;
-  color: #979797;
+  color: #ffffff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .tagline {
   font-size: 1.5rem;
   margin-top: 20px;
-  color: #c6d4da;
+  color: #ffffff;
   font-weight: bold;
   animation: fadeInText 2s 1.5s forwards;
   width: 40vw;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 @keyframes fadeInBackground {
@@ -447,4 +457,530 @@ footer {
   font-size: 0.9rem;
   border-top: 1px solid white;
   padding-top: 20px;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets (768px to 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    width: 90%;
+    padding: 0 20px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  nav ul {
+    gap: 1.5vw;
+  }
+
+  nav ul li a {
+    font-size: 1rem;
+  }
+
+  .intro {
+    width: 85vw;
+    left: 4vw;
+    top: 30vh;
+  }
+
+  #home h2 {
+    font-size: 3.5rem;
+  }
+
+  #home span {
+    font-size: 3.5rem;
+  }
+
+  .tagline {
+    font-size: 1.3rem;
+    width: 60vw;
+  }
+
+  .services-cards-row {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .card {
+    width: 22vw;
+    padding: 12px;
+  }
+
+  #contact form {
+    width: 70%;
+  }
+
+  .footer {
+    gap: 15px;
+  }
+
+  .footer > div {
+    min-width: 200px;
+  }
+}
+
+/* Small Tablets and Large Phones (600px to 768px) */
+@media (max-width: 768px) {
+  header {
+    padding: 10px 0;
+    height: auto;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  nav ul li {
+    margin-left: 0;
+    margin-bottom: 8px;
+  }
+
+  nav ul li a {
+    font-size: 0.95rem;
+  }
+
+  #home {
+    height: 80vh;
+  }
+
+  .intro {
+    width: 90vw;
+    left: 5vw;
+    top: 25vh;
+  }
+
+  #home h2 {
+    font-size: 2.5rem;
+  }
+
+  #home span {
+    font-size: 2.5rem;
+  }
+
+  #home p {
+    font-size: 1rem;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+    width: 85vw;
+  }
+
+  #services {
+    height: auto;
+    padding: 30px 0;
+  }
+
+  #services .container {
+    height: auto;
+    min-height: auto;
+  }
+
+  #services h2 {
+    font-size: 1.8rem;
+  }
+
+  .services-cards-row {
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .card img {
+    height: 150px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+  }
+
+  .explore-btn {
+    font-size: 0.95rem;
+    padding: 8px 16px;
+  }
+
+  #contact {
+    height: auto;
+    padding: 30px 0;
+    margin-top: 10vh;
+  }
+
+  #contact form {
+    width: 90%;
+    max-width: 100%;
+  }
+
+  #contact input,
+  #contact textarea {
+    font-size: 16px;
+    padding: 8px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 8px;
+  }
+
+  .footer > div {
+    min-width: auto;
+    width: 100%;
+    padding: 8px;
+  }
+
+  .contact h1,
+  .quick h1,
+  .newsletter h1,
+  .follow-us h1 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .contact p {
+    font-size: 0.9rem;
+  }
+
+  .quick ul li {
+    font-size: 0.9rem;
+  }
+
+  .newsletter input {
+    font-size: 0.85rem;
+    padding: 5px 8px;
+    margin-bottom: 8px;
+  }
+
+  .newsletter button {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  .follow-us a {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    font-size: 0.9rem;
+    margin-right: 5px;
+  }
+
+  .newsletter input {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .newsletter .submit {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .follow-us a {
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile Phones (480px to 600px) */
+@media (max-width: 600px) {
+  header {
+    padding: 8px 5px;
+    height: auto;
+  }
+
+  .container {
+    padding: 0 8px;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  nav ul {
+    gap: 3px;
+    margin-top: 8px;
+  }
+
+  nav ul li {
+    margin-left: 0;
+  }
+
+  nav ul li a {
+    font-size: 0.75rem;
+    padding: 3px 0;
+  }
+
+  #services h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .services-cards-row {
+    gap: 10px;
+    padding: 8px 3px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 280px;
+    padding: 8px;
+    margin: 0 auto;
+  }
+
+  .card img {
+    height: 100px;
+  }
+
+  .card h3 {
+    font-size: 0.9rem;
+  }
+
+  .explore-btn {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+
+  #contact {
+    padding: 20px 0;
+    margin-top: 3vh;
+  }
+
+  #contact form {
+    width: 95%;
+    padding: 12px;
+  }
+
+  #contact input,
+  #contact textarea {
+    padding: 6px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  #contact button {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 8px;
+  }
+
+  .footer > div {
+    min-width: auto;
+    width: 100%;
+    padding: 8px;
+  }
+
+  .contact h1,
+  .quick h1,
+  .newsletter h1,
+  .follow-us h1 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .contact p {
+    font-size: 0.9rem;
+  }
+
+  .quick ul li {
+    font-size: 0.9rem;
+  }
+
+  .newsletter input {
+    font-size: 0.85rem;
+    padding: 5px 8px;
+    margin-bottom: 8px;
+    width: 100%;
+  }
+
+  .newsletter button,
+  .newsletter .submit {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    width: 100%;
+  }
+
+  .follow-us a {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    margin: 0 3px;
+  }
+
+  .footer1 {
+    font-size: 0.8rem;
+    padding-top: 15px;
+  }
+}
+
+/* Extra Small Phones (up to 480px) */
+@media (max-width: 480px) {
+  header {
+    padding: 6px 5px;
+    height: auto;
+  }
+
+  .container {
+    padding: 0 5px;
+  }
+
+  header h1 {
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+
+  nav ul {
+    gap: 2px;
+    margin-top: 5px;
+  }
+
+  nav ul li a {
+    font-size: 0.7rem;
+    padding: 2px 0;
+  }
+
+  #home {
+    height: 60vh;
+    padding-top: 80px;
+  }
+
+  .intro {
+    width: 98vw;
+    left: 1vw;
+    top: 15vh;
+  }
+
+  #home h2 {
+    font-size: 1.5rem;
+  }
+
+  #home span {
+    font-size: 1.5rem;
+  }
+
+  #home p {
+    font-size: 0.8rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+    width: 98vw;
+  }
+
+  #services h2 {
+    font-size: 1.3rem;
+  }
+
+  .services-cards-row {
+    padding: 8px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .card img {
+    height: 100px;
+  }
+
+  .card h3 {
+    font-size: 0.95rem;
+  }
+
+  .explore-btn {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  #contact h2 {
+    font-size: 1.3rem;
+  }
+
+  #contact form {
+    padding: 12px;
+    width: 95%;
+  }
+
+  .footer {
+    padding: 10px 5px;
+    gap: 12px;
+  }
+
+  .footer > div {
+    padding: 5px;
+  }
+
+  .contact h1,
+  .quick h1,
+  .newsletter h1,
+  .follow-us h1 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .contact p {
+    font-size: 0.85rem;
+  }
+
+  .quick ul li {
+    font-size: 0.85rem;
+  }
+
+  .newsletter input {
+    font-size: 0.8rem;
+    padding: 4px 6px;
+    width: 100%;
+  }
+
+  .newsletter button {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    width: 100%;
+  }
+
+  .follow-us a {
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    font-size: 0.7rem;
+    margin-right: 3px;
+  }
+
+  .footer1 {
+    font-size: 0.8rem;
+    padding: 8px 5px;
+  }
 }

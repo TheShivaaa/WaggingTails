@@ -20,6 +20,9 @@ body {
 .container {
   display: flex;
   justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0 15px;
 }
 
 #main-header h1 {
@@ -33,6 +36,9 @@ body {
   list-style: none;
   text-align: center;
   padding: 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 #main-header nav ul li {
@@ -80,6 +86,7 @@ p {
   justify-content: center;
   gap: 10vw;
   height: 50vh;
+  flex-wrap: wrap;
 }
 
 .cart-item:hover {
@@ -90,6 +97,7 @@ p {
   height: 45vh;
   width: 30vw;
   overflow: hidden;
+  min-width: 200px;
 }
 
 .cart-item h3 {
@@ -117,17 +125,136 @@ button:hover {
 }
 
 /* Responsive */
+/* Tablets and Large Phones (768px and below) */
 @media (max-width: 768px) {
   #main-header h1 {
     font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  #main-header nav ul {
+    flex-direction: column;
+    gap: 10px;
   }
 
   #main-header nav ul li {
     display: block;
-    margin: 10px 0;
+    margin: 8px 0;
+  }
+
+  #main-header nav ul li a {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .image {
+    width: 90vw;
+    height: 40vh;
+    min-width: auto;
   }
 
   .cart-item h3 {
     font-size: 1.5rem;
   }
+
+  .cart-item p {
+    font-size: 1rem;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
 }
+
+/* Mobile Phones (600px and below) */
+@media (max-width: 600px) {
+  #main-header h1 {
+    font-size: 1.5rem;
+  }
+
+  #main-header nav ul li a {
+    font-size: 0.9rem;
+  }
+
+  main {
+    padding: 15px 10px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  .image {
+    width: 95vw;
+    height: 30vh;
+  }
+
+  .cart-item h3 {
+    font-size: 1.2rem;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra Small Phones (480px and below) */
+@media (max-width: 480px) {
+  #main-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .container {
+    padding: 0 10px;
+  }
+
+  #main-header nav ul li a {
+    font-size: 0.8rem;
+  }
+
+  main {
+    padding: 10px 5px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+
+  .image {
+    height: 25vh;
+  }
+
+  .cart-item h3 {
+    font-size: 1rem;
+  }
+}
+

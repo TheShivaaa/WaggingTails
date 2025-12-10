@@ -24,6 +24,7 @@ nav h1 {
   font-family: "Pacifico", cursive;
   color: white;
   font-size: 2.5rem;
+  margin: 0;
 }
 
 /* Container for alignment */
@@ -32,6 +33,8 @@ nav h1 {
   justify-content: space-around;
   align-items: center;
   height: 10vh;
+  flex-wrap: wrap;
+  padding: 0 15px;
 }
 
 /* Navbar styles */
@@ -39,6 +42,7 @@ nav ul {
   display: flex;
   list-style: none;
   gap: 2vw;
+  flex-wrap: wrap;
 }
 
 nav ul li {
@@ -118,10 +122,13 @@ header .container {
   justify-content: space-between;
   align-items: center;
   padding: 0 10px;
+  flex-wrap: wrap;
+  height: 100%;
 }
 
 header h1 {
   margin: 0;
+  font-size: 1.8rem;
 }
 
 header .optn ul {
@@ -129,6 +136,8 @@ header .optn ul {
   margin: 0;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 header .optn ul li {
@@ -140,6 +149,7 @@ header .optn ul li a {
   text-decoration: none;
   font-weight: bold;
   transition: color 0.3s;
+  font-size: 1rem;
 }
 
 header .optn ul li a:hover {
@@ -180,9 +190,11 @@ section#pet-training {
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background for readability */
+  background-color: rgba(0, 0, 0, 0.8);
   padding: 20px;
   border-radius: 10px;
+  width: 90%;
+  max-width: 600px;
 }
 
 .content h2 {
@@ -208,4 +220,244 @@ section#pet-training {
 
 .explore-btn:hover {
   background-color: #45a049;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets (768px to 1024px) */
+@media (max-width: 1024px) {
+  nav h1 {
+    font-size: 2rem;
+  }
+
+  nav ul {
+    gap: 1.5vw;
+  }
+
+  nav ul li {
+    margin-left: 10px;
+  }
+
+  nav ul li a {
+    font-size: 1rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  header .optn ul li {
+    margin-left: 10px;
+  }
+
+  header .optn ul li a {
+    font-size: 0.9rem;
+  }
+
+  section.service-card {
+    padding: 120px 15px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .content h2 {
+    font-size: 2rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+
+  .explore-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Small Tablets and Large Phones (600px to 768px) */
+@media (max-width: 768px) {
+  nav {
+    height: auto;
+    padding: 10px 0;
+  }
+
+  nav h1 {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    width: 100%;
+  }
+
+  nav ul li {
+    margin-left: 0;
+    margin-bottom: 5px;
+  }
+
+  nav ul li a {
+    font-size: 0.95rem;
+  }
+
+  header {
+    top: auto;
+    position: relative;
+    height: auto;
+    padding: 15px 0;
+  }
+
+  header .container {
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+    height: auto;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  header .optn ul {
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+  }
+
+  header .optn ul li {
+    margin-left: 0;
+  }
+
+  header .optn ul li a {
+    font-size: 0.85rem;
+  }
+
+  section.service-card {
+    padding: 100px 15px 50px;
+    min-height: auto;
+  }
+
+  .content {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 95%;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .content p {
+    font-size: 0.95rem;
+  }
+
+  .explore-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile Phones (480px to 600px) */
+@media (max-width: 600px) {
+  nav {
+    padding: 8px 0;
+  }
+
+  nav h1 {
+    font-size: 1.3rem;
+  }
+
+  .container {
+    padding: 8px;
+  }
+
+  nav ul li a {
+    font-size: 0.8rem;
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+  }
+
+  header .optn ul li a {
+    font-size: 0.75rem;
+  }
+
+  section.service-card {
+    padding: 80px 10px 40px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .content h2 {
+    font-size: 1.5rem;
+  }
+
+  .content p {
+    font-size: 0.9rem;
+  }
+
+  .explore-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Extra Small Phones (up to 480px) */
+@media (max-width: 480px) {
+  nav h1 {
+    font-size: 1.1rem;
+  }
+
+  nav ul li a {
+    font-size: 0.7rem;
+  }
+
+  header h1 {
+    font-size: 1rem;
+  }
+
+  header .optn ul li a {
+    font-size: 0.7rem;
+  }
+
+  section.service-card {
+    padding: 70px 8px 35px;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  .content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .content p {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+
+  .explore-btn {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
 }
